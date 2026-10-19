@@ -1,3 +1,9 @@
+## [v0.22.0] - 2026-10-19
+
+### Features
+
+- Reset Passepartout: set all local cameras' passepartout_alpha to the RNA default (#20)
+
 ## [v0.21.0] - 2026-09-29
 
 ### Features
