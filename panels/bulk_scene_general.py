@@ -2,6 +2,7 @@ import bpy
 from ..ops.NoSubdiv import NoSubdiv
 from ..ops.remove_custom_split_normals import RemoveCustomSplitNormals
 from ..ops.create_ortho_camera import CreateOrthoCamera
+from ..ops.reset_passepartout import ResetPassepartout
 from ..ops.spawn_scene_structure import SpawnSceneStructure
 from ..ops.org_scene_structure import OrgSceneStructure, RBST_Org_OT_summary_dialog
 from ..ops.capture_outliner_template import CaptureOutlinerTemplate
@@ -114,6 +115,12 @@ class RBST_SceneGen_PT_BulkSceneGeneral(bpy.types.Panel):
         row = box.row(align=True)
         row.operator("bst.create_ortho_camera", text="Create Ortho Camera", icon='OUTLINER_DATA_CAMERA')
         row = box.row(align=True)
+        row.operator(
+            "bst.reset_passepartout",
+            text="Reset Passepartout",
+            icon="CAMERA_DATA",
+        )
+        row = box.row(align=True)
         row.operator("bst.free_gpu", text="Free GPU", icon='MEMORY')
 
         # Materials section
@@ -138,6 +145,7 @@ classes = (
     NoSubdiv,
     RemoveCustomSplitNormals,
     CreateOrthoCamera,
+    ResetPassepartout,
     SpawnSceneStructure,
     OrgSceneStructure,
     RBST_Org_OT_summary_dialog,
