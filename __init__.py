@@ -8,9 +8,12 @@ from .panels import bulk_scene_general
 from .ops.AutoMatExtractor import RBST_AutoMat_OT_AutoMatExtractor, RBST_AutoMat_OT_summary_dialog
 from .ops.Rename_images_by_mat import RBST_RenameImg_OT_Rename_images_by_mat, RBST_RenameImg_OT_summary_dialog
 from .ops.FreeGPU import RBST_FreeGPU
-from . import rainys_repo_bootstrap
+from . import rainys_repo_deployer
 from .utils import compat
 from .utils.org_runtime import org_runtime_status
+
+# Host-unique Deploy operator class returned by rainys_repo_deployer.register()
+_rainys_repo_deploy_op = None
 
 
 def _rbst_persist_prefs_sidecar(self, context):
@@ -183,6 +186,14 @@ class RBST_AddonPreferences(AddonPreferences):
 
         if self.is_inferring_org:
             box.label(text="Org worker running…", icon="TIME")
+
+        layout.separator()
+        rainys_repo_deployer.draw_preferences(
+            layout,
+            operator_id="bst.deploy_rainys_repo",
+        )
+
+
 # Main panel for Bulk Scene Tools
 class VIEW3D_PT_BulkSceneTools(Panel):
     """Bulk Scene Tools Panel"""
@@ -256,7 +267,11 @@ def register():
         addon_keymaps.append((km, kmi))
         bpy.types.Scene._bst_keymaps = addon_keymaps
 
-    rainys_repo_bootstrap.register()
+    # Opt-in Rainy's Extensions Deploy operator (prefs UI only; no auto-run)
+    global _rainys_repo_deploy_op
+    _rainys_repo_deploy_op = rainys_repo_deployer.register(
+        "bst.deploy_rainys_repo"
+    )
 
 def unregister():
     try:
@@ -292,7 +307,9 @@ def unregister():
         bulk_scene_general.unregister()
     except Exception:
         pass
-    rainys_repo_bootstrap.unregister()
+    global _rainys_repo_deploy_op
+    rainys_repo_deployer.unregister(_rainys_repo_deploy_op)
+    _rainys_repo_deploy_op = None
     # Unregister classes from this module
     for cls in reversed(classes):
         compat.safe_unregister_class(cls)

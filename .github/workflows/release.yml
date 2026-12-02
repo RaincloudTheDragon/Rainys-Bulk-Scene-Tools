@@ -155,7 +155,7 @@ jobs:
           mkdir -p "$ADDON_DIR"
 
           # Copy top-level files if they exist
-          for file in __init__.py rainys_repo_bootstrap.py blender_manifest.toml readme.md CHANGELOG.md changelog.md requirements.txt; do
+          for file in __init__.py blender_manifest.toml readme.md CHANGELOG.md changelog.md requirements.txt; do
             if [ -f "$file" ]; then
               cp "$file" "$ADDON_DIR"/
             else
@@ -167,6 +167,7 @@ jobs:
           cp -r panels "$ADDON_DIR"/
           cp -r ops "$ADDON_DIR"/
           cp -r utils "$ADDON_DIR"/
+          cp -r rainys_repo_deployer "$ADDON_DIR"/
 
           # Create the zip from the temporary directory
           cd addon_files
